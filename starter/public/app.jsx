@@ -12,10 +12,12 @@ async function api(url, options) {
     // response had no JSON body
   }
   if (!res.ok) {
-    throw new Error((data && data.error) || `Request failed (${res.status})`);
+    throw new Error((data && data.error) || 'Request failed (${res.status})');
   }
   return data;
 }
+
+
 
 // Sends `body` as JSON with POST and returns the parsed JSON response.
 function postJson(url, body) {
@@ -30,13 +32,58 @@ function postJson(url, body) {
 // Build the components described in the assignment (App, PollForm, PollList,
 // PollCard, PollResults, ResultBar). You may put them all in this file.
 
+function Poll(id, txt, vote) {
+	this.id = id;
+	this.txt = txt;
+	this.vote = vote;
+	
+};
+const pollsArr = [new Poll(0, "demoLang", 2)];
+
 function App() {
   return (
     <div className="container">
       <h1>Poll Board</h1>
-      <p className="muted">TODO: build the app here.</p>
+      <p className="muted">TODO: build the app here.Gurl</p>
     </div>
   );
 }
 
-ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+let txt = "";
+function PollForm(poll){
+	const [txt, setTxt] = useState("");
+	
+	function handleChange(e){
+		setTxt(e.target.value);
+	}
+	
+	function onCreated(e){
+		e.preventDefault();
+		pollsArr.push(new Poll(pollsArr.length), txt, 0);
+		
+		
+		alert(txt);
+	}
+	
+	return (
+		<form onSubmit={onCreated}>
+			<label>Best Programming Language: 
+				<input type="text" value={txt} onChange ={handleChange}/>
+			</label>
+			<input type="submit" value="CREATE POLL"/>
+		
+		</form>
+	);
+}
+
+function PollList(){}
+function PollCard(){}
+function PollResults(){}
+function ResultBar(){}
+
+
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+
+root.render(<App />);
+root.render(<PollForm poll={txt} />);
